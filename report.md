@@ -102,3 +102,74 @@ $ git log --oneline --graph --all
 |/
 * ac856ab Добавлен отчёт по практической работе №7: шаги 1-3
 ```
+
+### 7. Публикация проекта на GitHub
+
+Использован существующий аккаунт GitHub `grunenkovmtuci`. На GitHub создан
+публичный репозиторий `homework-it`, затем локальный репозиторий связан с
+удалённым и отправлен на GitHub:
+
+```console
+$ git remote add origin https://github.com/grunenkovmtuci/homework-it.git
+$ git push -u origin main
+To https://github.com/grunenkovmtuci/homework-it.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+Адрес репозитория: https://github.com/grunenkovmtuci/homework-it
+
+### 8. Размещение статического сайта на GitHub
+
+Ранее созданный статический сайт (страницы `index.html`, `photos.html`,
+`audio.html`, `video.html`, стили, изображения и музыка) скопирован в
+каталог `docs/` репозитория и зафиксирован коммитом:
+
+```console
+$ git add docs
+$ git commit -m "Добавлен статический сайт в docs для GitHub Pages"
+```
+
+В настройках репозитория включён GitHub Pages
+(Settings → Pages → Deploy from a branch → `main` → `/docs`).
+Опубликованный сайт доступен по адресу:
+https://grunenkovmtuci.github.io/homework-it/
+
+**Дополнительное задание (динамический сайт).** GitHub Pages отдаёт только
+статические файлы и не выполняет серверный код (PHP, запросы к базе
+данных), поэтому динамический сайт целиком разместить там нельзя. На
+GitHub можно хранить исходники и статическую часть, а серверную часть
+(например, WordPress) нужно размещать на хостинге с поддержкой PHP и MySQL.
+
+### 9. Завершение отчёта
+
+Отчёт дополнен описанием всех пунктов задания и отправлен в репозиторий:
+
+```console
+$ git add report.md
+$ git commit -m "Завершён отчёт: разделы 7-9"
+$ git push
+```
+
+## Структура репозитория
+
+```
+homework-it/
+├── report.md      — отчёт по практической работе
+└── docs/          — статический сайт для GitHub Pages
+    ├── index.html
+    ├── photos.html
+    ├── audio.html
+    ├── video.html
+    ├── css/
+    ├── images/
+    ├── music/
+    └── screenshots/
+```
+
+## Выводы
+
+В ходе практической работы освоены основные приёмы работы с Git: создание
+локального репозитория, фиксация изменений, работа с ветками и слияние
+изменений в основную ветку. Проект опубликован на GitHub, а ранее созданный
+статический сайт размещён через GitHub Pages.
