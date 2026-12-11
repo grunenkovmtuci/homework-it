@@ -41,3 +41,40 @@ Initialized empty Git repository in C:/Users/Tim/Downloads/homework-it/.git/
 
 В корне репозитория создан файл `report.md` с титульной частью, целью
 работы и описанием уже выполненных шагов.
+
+### 4. Фиксация отчёта в Git
+
+Отчёт добавлен в индекс и зафиксирован первым коммитом:
+
+```console
+$ git add report.md
+$ git commit -m "Добавлен отчёт по практической работе №7: шаги 1-3"
+[main (root-commit) ac856ab] Добавлен отчёт по практической работе №7: шаги 1-3
+ 1 file changed, 43 insertions(+)
+ create mode 100644 report.md
+```
+
+История изменений проверена командой `git log`:
+
+```console
+$ git log --oneline
+ac856ab Добавлен отчёт по практической работе №7: шаги 1-3
+```
+
+### 5. Ветка отчёта
+
+Создана новая ветка `report-update` и выполнен переход в неё:
+
+```console
+$ git switch -c report-update
+Switched to a new branch 'report-update'
+```
+
+В этой ветке отчёт дополнен описанием выполненных шагов, после чего
+изменения зафиксированы отдельным коммитом:
+
+```console
+$ git add report.md
+$ git commit -m "Дополнен отчёт: шаги 4-5"
+[report-update] Дополнен отчёт: шаги 4-5
+```
