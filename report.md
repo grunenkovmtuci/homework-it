@@ -78,3 +78,27 @@ $ git add report.md
 $ git commit -m "Дополнен отчёт: шаги 4-5"
 [report-update] Дополнен отчёт: шаги 4-5
 ```
+
+### 6. Слияние ветки отчёта с основной веткой
+
+Ветка `report-update` влита в `main` с помощью merge:
+
+```console
+$ git switch main
+$ git merge --no-ff report-update -m "Слияние ветки report-update в main"
+Merge made by the 'ort' strategy.
+ report.md | 37 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+```
+
+Ключ `--no-ff` сохраняет отдельный коммит слияния, поэтому в истории
+видно, что изменения пришли именно из ветки:
+
+```console
+$ git log --oneline --graph --all
+*   63be188 (HEAD -> main) Слияние ветки report-update в main
+|\
+| * f042e0f Дополнен отчёт: шаги 4-5
+|/
+* ac856ab Добавлен отчёт по практической работе №7: шаги 1-3
+```
